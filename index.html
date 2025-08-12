@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Perpetual — Handcrafted Wristbands</title>
+  <meta name="description" content="Perpetual — expertly crafted paper-craft wristbands. Contact to order offline." />
+  <style>
+    :root{
+      --bg-1: #0b0f13; /* deep charcoal */
+      --bg-2: #0f1720; /* slate */
+      --card: rgba(255,255,255,0.03);
+      --muted: rgba(230,238,248,0.68);
+      --accent-start: #cfd8dc; /* soft silver */
+      --accent-end: #7fa3c9;   /* cool blue */
+      --glass: rgba(255,255,255,0.02);
+      --radius: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; color:#edf2f7;
+      background: linear-gradient(180deg,var(--bg-1) 0%, var(--bg-2) 100%);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; padding:28px;
+    }
+
+    /* wrapper */
+    .site{max-width:1100px;margin:0 auto}
+
+    header{display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.015),transparent);backdrop-filter:blur(6px);}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-weight:700;color:var(--bg-1);font-family:var(--mono);background:linear-gradient(135deg,var(--accent-start),var(--accent-end));box-shadow:0 8px 20px rgba(4,10,16,0.6)}
+    .brand .title{font-size:18px;font-weight:700}
+    .brand .subtitle{font-size:12px;color:var(--muted)}
+
+    nav{display:flex;gap:10px}
+    .btn{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;cursor:pointer}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:20px;margin-top:22px}
+    .hero-card{padding:26px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,0.015),transparent);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+    .hero h1{margin:0;font-size:28px;letter-spacing:0.2px}
+    .hero p.lead{color:var(--muted);margin-top:10px;font-size:15px;line-height:1.5}
+    .features{display:flex;gap:12px;margin-top:18px}
+    .feature{flex:1;padding:12px;border-radius:12px;background:var(--glass);border:1px solid rgba(255,255,255,0.02)}
+    .feature h4{margin:0 0 6px 0}
+    .feature p{margin:0;color:var(--muted);font-size:13px}
+
+    /* sidebar preview */
+    .preview{padding:22px;border-radius:12px;background:linear-gradient(135deg, rgba(127,163,201,0.06), rgba(207,216,220,0.02));color:var(--bg-1);display:flex;flex-direction:column;gap:12px}
+    .preview .visual{height:120px;border-radius:10px;background:linear-gradient(90deg,var(--accent-start),var(--accent-end));display:grid;place-items:center;font-weight:700;font-family:var(--mono)}
+    .preview p{margin:0;color:rgba(4,10,16,0.75)}
+
+    /* sections */
+    section{margin-top:20px}
+    .card{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));border:1px solid rgba(255,255,255,0.02)}
+
+    /* product list */
+    .products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+    .product{border-radius:12px;padding:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);display:flex;flex-direction:column;gap:10px}
+    .product .thumb{height:140px;border-radius:10px;background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:grid;place-items:center;color:var(--muted);font-weight:700}
+    .product h3{margin:0}
+    .product p{margin:0;color:var(--muted);font-size:13px}
+    .product .meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+    .price{font-weight:700}
+
+    /* contact */
+    .contact{display:flex;gap:18px;align-items:center}
+    .contact .info{flex:1}
+    .contact .call{padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);text-align:center}
+
+    footer{text-align:center;margin-top:28px;color:var(--muted);font-size:13px}
+
+    @media (max-width:980px){.hero{grid-template-columns:1fr}.products{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:640px){.products{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div class="brand">
+        <div class="logo">Perp</div>
+        <div>
+          <div class="title">Perpetual</div>
+          <div class="subtitle">Handcrafted paper-craft wristbands — understated, intentional.</div>
+        </div>
+      </div>
+      <nav>
+        <button class="btn" onclick="scrollToSection('products')">Products</button>
+        <button class="btn" onclick="scrollToSection('materials')">Materials</button>
+        <button class="btn" onclick="showContact()">Contact</button>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div class="hero-card">
+        <h1>Perpetual — Timeless wristwear, simply made.</h1>
+        <p class="lead">I,Anshuman Raj design paper-craft wristbands that feel considered. Each piece pairs refined minimalism with lasting construction — ideal for events, gifting, and quiet everyday style.</p>
+
+        <div class="features">
+          <div class="feature">
+            <h4>Refined Design</h4>
+            <p>Clean lines and subtle textures so the band complements rather than competes with your style.</p>
+          </div>
+          <div class="feature">
+            <h4>Thoughtful Materials</h4>
+            <p>Premium paper-stock treated for durability and comfort; lightweight yet resilient.</p>
+          </div>
+          <div class="feature">
+            <h4>Made To Order</h4>
+            <p>Each band is hand-assembled — limited runs that focus on quality, not quantity.</p>
+          </div>
+        </div>
+
+        <section class="card" id="why">
+          <h3>Why Perpetual</h3>
+          <p style="color:var(--muted);margin-top:8px;line-height:1.6">Perpetual exists to make accessories that age gracefully. We reject fast, disposable production. Instead, we pair simple aesthetics with sensible construction so a Perpetual band can be worn and remembered. Our small-batch process means attention to finish, texture and fit — details you notice only when they are right.</p>
+        </section>
+      </div>
+
+      <aside class="preview">
+        <div class="visual">Perpetual</div>
+        <div>
+          <strong>Quick facts</strong>
+          <p style="margin:6px 0 0 0;color:var(--muted)">Handcrafted • Paper-craft finish • Lightweight • Custom prints available</p>
+        </div>
+        <div style="margin-top:8px">
+          <button class="btn" onclick="showContact()">Order Offline</button>
+        </div>
+      </aside>
+    </div>
+
+    <section id="products">
+      <h2 style="margin:10px 0">Products</h2>
+      <div class="products">
+        <article class="product">
+          <div class="thumb">Classic</div>
+          <h3>Classic — Minimal</h3>
+          <p>Neutral tones and a matte finish. Designed to be unobtrusive and comfortable for daily wear.</p>
+          <div class="meta"><div class="price">₹99</div><div><button class="btn" onclick="showContact()">Contact to Purchase</button></div></div>
+        </article>
+
+        <article class="product">
+          <div class="thumb">Glow</div>
+          <h3>Special Independence Day-Edition</h3>
+          <p>Fantastic experience for showcasing in the upcoming Independence Day.</p>
+          <div class="meta"><div class="price">₹199(₹149 for fast bookers)</div><div><button class="btn" onclick="showContact()">Contact to Purchase</button></div></div>
+        </article>
+
+       
+      </div>
+    </section>
+
+    <section id="materials" class="card">
+      <h2>Materials & Finish</h2>
+      <p style="color:var(--muted);line-height:1.6;margin-top:8px">We source archival-grade paper stock and reinforce it with a discreet protective coating. The result is a band that feels paper-like to the touch but resists scuffs, light moisture and wear. Finishes include matte, satin, and a slightly textured 'linen' option. For custom orders we use pigment prints and minimal varnish so colours remain true without unnecessary gloss.</p>
+    </section>
+
+    <section style="margin-top:18px" class="card contact" id="contact">
+      <div class="info">
+        <h2>Order & Contact</h2>
+        <p style="color:var(--muted);line-height:1.6;margin-top:8px">Perpetual sells directly through offline orders for now. To place an order or request a sample, contact us and we will reply with payment and delivery details.</p>
+        <ul style="color:var(--muted);line-height:1.6;margin-top:8px">
+ 
+          <li><strong>Phone / WhatsApp:</strong> <a href="tel:+918789440040" style="color:var(--accent-end)">+91 8789440040 </a></li>
+          <li><strong>Lead time:</strong> Typically 5–10 business days depending on order size.</li>
+        </ul>
+      </div>
+      <div class="call">
+        <strong>Place an order</strong>
+        <p style="margin-top:8px;color:var(--muted)">Message us with the product name, quantity and any custom text. We'll confirm availability and send offline payment instructions.</p>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Perpetual — Crafted with intent.
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function scrollToSection(id){
+      const el = document.getElementById(id); if(!el) return; el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+    function showContact(){
+      const msg = 'To place an order, contact us:
+
+
+Phone/WhatsApp: +91 8789440040
+
+Please include: product name, quantity and any custom text.';
+      alert(msg);
+    }
+  </script>
+</body>
+</html>
